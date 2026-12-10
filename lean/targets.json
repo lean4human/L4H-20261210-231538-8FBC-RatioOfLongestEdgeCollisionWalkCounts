@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231538-8FBC-RatioOfLongestEdgeCollisionWalkCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n \\ge 2$, fix any vertex $v$ of the complete directed graph on $n$ labeled vertices, with a directed edge for every ordered pair of vertices, including self-loops. For $n+1 \\le k \\le n^2+1$, let $T(n,k)$ count walks of length $k$ that start at $v$, visit all $n$ vertices, and have their first repeated directed edge at the final step.\n\nProve that $T(n,n^2+1)>0$ and that\n$$\n\\frac{T(n,n^2)}{T(n,n^2+1)}=\\frac{2n-1}{n}.\n$$",
+          "title": "Ratio of the two longest edge-collision walk counts",
+          "value": "Relates the counts at the two largest possible walk lengths before termination on the first repeated directed edge. A positive denominator makes the rational ratio well defined."
+        },
+        "zh": {
+          "statement": "对每个整数 $n \\ge 2$，在有 $n$ 个带标号顶点的完全有向图中任取一个固定起点 $v$。每个有序顶点对都对应一条有向边，包括自环。对 $n+1 \\le k \\le n^2+1$，用 $T(n,k)$ 表示从 $v$ 出发、访问全部 $n$ 个顶点、且首次重复经过同一条有向边恰好发生在最后一步的长度为 $k$ 的游走数。\n\n证明 $T(n,n^2+1)>0$，并且\n$$\n\\frac{T(n,n^2)}{T(n,n^2+1)}=\\frac{2n-1}{n}.\n$$",
+          "title": "最长两种长度的边碰撞游走计数之比",
+          "value": "给出首次重复经过有向边即终止的游走在两种最大长度下的计数关系。分母为正确保该比值有定义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arkadeep Dutta"
+        ],
+        "locator": "OEIS A396659, revision 16, third Formula entry, marked Conjecture.",
+        "path": "README.md",
+        "prior_credit": "Arkadeep Dutta is credited with the conjecture in OEIS A396659. The fixed Trureturing blueprint, Theorems 1.26 and 1.27, records the proofs of positivity and the ratio.",
+        "revision": "e7ae14637a75942d54889d5792ea358306cd9cb6",
+        "sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522"
+      },
+      "state": "preparing",
+      "target_digest": "1d08842d2499835a356c09149d52a232ce130ba39d1a9ad70a5a2adb3983cd91"
+    }
+  }
 }
