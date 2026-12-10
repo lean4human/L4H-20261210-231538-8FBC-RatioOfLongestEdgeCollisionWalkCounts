@@ -24,6 +24,30 @@
           "value": "给出首次重复经过有向边即终止的游走在两种最大长度下的计数关系。分母为正确保该比值有定义。"
         }
       },
+      "review": {
+        "boundary_cases": "The first conjecture row has two vertices. Total lengths four and five give counts six and four. The one-vertex row contains only length two and is outside the conjecture.",
+        "correspondence": {
+          "conclusion": "The longer count is positive. Dividing the shorter count by the longer count yields twice the size minus one divided by the size in the rational field.",
+          "correspondence": "Adding the final edge to the two proper prefix lengths gives total lengths equal to the square of the size and one more than the square.",
+          "definitions": "The carrier consists of ordered lists of directed pairs on a labeled finite vertex set with loops. Its first tail is the selected vertex, successive endpoints agree, and the start and the edge heads cover the vertex set.",
+          "hypotheses": "The size is at least two. Each instance fixes a vertex of that graph, and each counted walk has an injective proper prefix and a final edge in its image.",
+          "reviewer": "site-review-e6erHwK1h5nPhe5t7yZ69CbYQk1E8hJ6C5hmp_9JgsE",
+          "scope": "The target covers the entire third Formula conjecture. The first two Formula items give separate stated evaluations. The last-entry formula supports definedness. The original entry credits Arkadeep Dutta, and the fixed Blueprint records Trureturing’s subsequent proof.",
+          "source_statement": "The third Formula item in revision 16 of OEIS A396659 gives the conjectured ratio of the penultimate to the last row entry at every size of at least two. The Name and Comments specify the counts."
+        },
+        "dependencies": "Mathlib supplies finite positions, cardinalities, ordered pairs, sets and rational arithmetic. The fixed Trureturing statements supply proofs of both conjuncts.",
+        "domains": "All ordered pairs of labeled vertices are edges. The size and the two counts are natural numbers, and division is over the rational numbers.",
+        "evidence": {
+          "audit_sha256": "4acd9e0a8b0526d2165eb71fd3eb49067db8aad5a7524dd034f405dd82ca9019",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97d6fe58a7e7227eb7fd6f2823988022b113bfd3d5b3b6cf51f027c4d227dce4"
+        },
+        "nonvacuity": "The two-vertex example exhibits witnesses in both carriers. For all sizes in scope the second Formula and the fixed formal result give a positive count at the longer length.",
+        "preparer": "site-publication-e7ae14637a75942d54889d5792ea358306cd9cb6",
+        "reviewer": "site-review-e6erHwK1h5nPhe5t7yZ69CbYQk1E8hJ6C5hmp_9JgsE",
+        "source_sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522",
+        "target_digest": "1d08842d2499835a356c09149d52a232ce130ba39d1a9ad70a5a2adb3983cd91"
+      },
       "source": {
         "authors": [
           "Arkadeep Dutta"
@@ -34,7 +58,7 @@
         "revision": "e7ae14637a75942d54889d5792ea358306cd9cb6",
         "sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d08842d2499835a356c09149d52a232ce130ba39d1a9ad70a5a2adb3983cd91"
     }
   }
