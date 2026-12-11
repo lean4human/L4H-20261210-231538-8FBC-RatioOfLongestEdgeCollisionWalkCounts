@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n \\ge 2$, fix any vertex $v$ of the complete directed graph on $n$ labeled vertices, with a directed edge for every ordered pair of vertices, including self-loops.",
+      "id": "domain-and-fixed-start",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n → ∀ v : Fin n,\n    let count (prefixLength : ℕ) : ℕ :=\n      Nat.card\n        {e : {f : Fin (prefixLength + 1) → Fin n × Fin n //\n          (f 0).1 = v ∧ ∀ i : Fin prefixLength, (f i.castSucc).2 = (f i.succ).1} //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A walk of length $k$ is an ordered sequence $(e_1,\\ldots,e_k)$ of directed edges. The first edge has tail $v$, and the head of each edge except the last is the tail of the next edge.",
+      "id": "ordered-walk-and-adjacency",
+      "lean_fragment": "        {e : {f : Fin (prefixLength + 1) → Fin n × Fin n //\n          (f 0).1 = v ∧ ∀ i : Fin prefixLength, (f i.castSucc).2 = (f i.succ).1} //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex is visited if it is $v$ or is the head of an edge in the sequence.",
+      "id": "vertex-coverage",
+      "lean_fragment": "∀ a : Fin n, a = v ∨ ∃ i : Fin (prefixLength + 1), (e.1 i).2 = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edges $e_1,\\ldots,e_{k-1}$ are pairwise distinct",
+      "id": "distinct-prefix",
+      "lean_fragment": "Function.Injective (fun i : Fin prefixLength => e.1 i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$e_k=e_j$ for some $1\\le j<k$",
+      "id": "repeated-final-edge",
+      "lean_fragment": "e.1 (Fin.last prefixLength) ∈ Set.range (fun i : Fin prefixLength => e.1 i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n+1 \\le k \\le n^2+1$, let $T(n,k)$ count walks of length $k$",
+      "id": "length-and-cardinality",
+      "lean_fragment": "    let count (prefixLength : ℕ) : ℕ :=\n      Nat.card\n        {e : {f : Fin (prefixLength + 1) → Fin n × Fin n //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $T(n,n^2+1)>0$",
+      "id": "positive-denominator",
+      "lean_fragment": "0 < count (n * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{T(n,n^2)}{T(n,n^2+1)}=\\frac{2n-1}{n}.\n$$",
+      "id": "rational-ratio",
+      "lean_fragment": "(count (n * n - 1) : ℚ) / (count (n * n) : ℚ) = (2 * (n : ℚ) - 1) / (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7ae14637a75942d54889d5792ea358306cd9cb6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement counts ordered walks from a fixed start on the complete directed graph with loops. It records positivity of the longer count and the exact rational ratio of the shorter count to the longer count for every size of at least two vertices.",
+      "credit": "Arkadeep Dutta posed the conjecture in OEIS entry A396659 in 2026. Trureturing’s fixed Blueprint records the later proofs of denominator positivity and the ratio in Theorems 1.26 and 1.27.",
+      "motivation": "At the two longest collision lengths a walk traverses all directed edges or all but one before its final repeat. Dutta conjectured an exact relation between the resulting counts.",
+      "statement": "For each integer $n \\ge 2$, fix any vertex $v$ of the complete directed graph on $n$ labeled vertices, with a directed edge for every ordered pair of vertices, including self-loops. For $n+1 \\le k \\le n^2+1$, let $T(n,k)$ count walks of length $k$ that start at $v$, visit all $n$ vertices, and have their first repeated directed edge at the final step.\n\nProve that $T(n,n^2+1)>0$ and that\n$$\n\\frac{T(n,n^2)}{T(n,n^2+1)}=\\frac{2n-1}{n}.\n$$",
+      "title": "Ratio of the two longest edge-collision walk counts"
+    },
+    "zh": {
+      "contribution": "Lean 陈述直接计数带自环的完全有向图中从任意固定顶点出发的有序游走。对每个至少有两个顶点的图，它要求较长游走的计数为正，并给出较短计数除以较长计数的精确有理数比值。",
+      "credit": "Arkadeep Dutta 于 2026 年在整数数列在线百科全书条目 A396659 提出猜想。Trureturing 固定蓝图的定理 1.26 和 1.27 分别记载了分母正性与比值等式的后续证明。",
+      "motivation": "游走取两种最大碰撞长度时，在最后一步重复之前恰好走过全部有向边，或者只漏掉一条有向边。Dutta 猜想这两种计数满足一个精确关系。",
+      "statement": "对每个整数 $n \\ge 2$，在有 $n$ 个带标号顶点的完全有向图中任取一个固定起点 $v$。每个有序顶点对都对应一条有向边，包括自环。对 $n+1 \\le k \\le n^2+1$，用 $T(n,k)$ 表示从 $v$ 出发、访问全部 $n$ 个顶点、且首次重复经过同一条有向边恰好发生在最后一步的长度为 $k$ 的游走数。\n\n证明 $T(n,n^2+1)>0$，并且\n$$\n\\frac{T(n,n^2)}{T(n,n^2+1)}=\\frac{2n-1}{n}.\n$$",
+      "title": "最长两种长度的边碰撞游走计数之比"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231538-8FBC-RatioOfLongestEdgeCollisionWalkCounts",
+  "review_scope": {
+    "boundary_cases": "The first conjecture row has two vertices. Total lengths four and five give counts six and four. The one-vertex row contains only length two and is outside the conjecture.",
+    "correspondence": {
+      "conclusion": "The longer count is positive. Dividing the shorter count by the longer count yields twice the size minus one divided by the size in the rational field.",
+      "correspondence": "Adding the final edge to the two proper prefix lengths gives total lengths equal to the square of the size and one more than the square.",
+      "definitions": "The carrier consists of ordered lists of directed pairs on a labeled finite vertex set with loops. Its first tail is the selected vertex, successive endpoints agree, and the start and the edge heads cover the vertex set.",
+      "hypotheses": "The size is at least two. Each instance fixes a vertex of that graph, and each counted walk has an injective proper prefix and a final edge in its image.",
+      "reviewer": "site-review-e6erHwK1h5nPhe5t7yZ69CbYQk1E8hJ6C5hmp_9JgsE",
+      "scope": "The target covers the entire third Formula conjecture. The first two Formula items give separate stated evaluations. The last-entry formula supports definedness. The original entry credits Arkadeep Dutta, and the fixed Blueprint records Trureturing’s subsequent proof.",
+      "source_statement": "The third Formula item in revision 16 of OEIS A396659 gives the conjectured ratio of the penultimate to the last row entry at every size of at least two. The Name and Comments specify the counts."
+    },
+    "dependencies": "Mathlib supplies finite positions, cardinalities, ordered pairs, sets and rational arithmetic. The fixed Trureturing statements supply proofs of both conjuncts.",
+    "domains": "All ordered pairs of labeled vertices are edges. The size and the two counts are natural numbers, and division is over the rational numbers.",
+    "nonvacuity": "The two-vertex example exhibits witnesses in both carriers. For all sizes in scope the second Formula and the fixed formal result give a positive count at the longer length.",
+    "preparer": "site-publication-e7ae14637a75942d54889d5792ea358306cd9cb6",
+    "reviewer": "site-review-e6erHwK1h5nPhe5t7yZ69CbYQk1E8hJ6C5hmp_9JgsE",
+    "source_sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522",
+    "target_digest": "1d08842d2499835a356c09149d52a232ce130ba39d1a9ad70a5a2adb3983cd91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arkadeep Dutta"
+    ],
+    "locator": "OEIS A396659, revision 16, third Formula entry, marked Conjecture.",
+    "path": "README.md",
+    "prior_credit": "Arkadeep Dutta is credited with the conjecture in OEIS A396659. The fixed Trureturing blueprint, Theorems 1.26 and 1.27, records the proofs of positivity and the ratio.",
+    "revision": "e7ae14637a75942d54889d5792ea358306cd9cb6",
+    "sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522"
+  },
+  "source_digest": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522",
+  "sources": {
+    "README.md": {
+      "sha256": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ v : Fin n,\n    let count (prefixLength : ℕ) : ℕ :=\n      Nat.card\n        {e : {f : Fin (prefixLength + 1) → Fin n × Fin n //\n          (f 0).1 = v ∧ ∀ i : Fin prefixLength, (f i.castSucc).2 = (f i.succ).1} //\n          Function.Injective (fun i : Fin prefixLength => e.1 i.castSucc) ∧\n          e.1 (Fin.last prefixLength) ∈ Set.range (fun i : Fin prefixLength => e.1 i.castSucc) ∧\n          ∀ a : Fin n, a = v ∨ ∃ i : Fin (prefixLength + 1), (e.1 i).2 = a}\n    0 < count (n * n) ∧\n      (count (n * n - 1) : ℚ) / (count (n * n) : ℚ) = (2 * (n : ℚ) - 1) / (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "1d08842d2499835a356c09149d52a232ce130ba39d1a9ad70a5a2adb3983cd91"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two vertices there are two possible starts and four directed edges, including two loops.",
+      "clause": "domain-and-fixed-start",
+      "conclusion": "The target counts rooted walks individually for each fixed labeled start, as the OEIS entry requires.",
+      "definitions": "The vertex type is Fin n and the directed edge type contains all ordered vertex pairs, including the diagonal.",
+      "dependencies": "The OEIS Name gives the graph and fixed start. Its Comments explain independence of the choice by relabeling.",
+      "hypotheses": "The lower bound on the vertex count is the sole numerical hypothesis and both counts use the same selected start.",
+      "nonvacuity": "The positive lower bound on the number of vertices ensures the start type contains zero.",
+      "quantifiers": "The ratio ranges over all integers at least two and every fixed vertex for each size.",
+      "scope_and_credit": "Arkadeep Dutta posed the ratio for the fixed-start count. Quantifying over the choice preserves that scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two lengths begin at four and five in the smallest row, and the adjacency check includes the transition into the final step.",
+      "clause": "ordered-walk-and-adjacency",
+      "conclusion": "The inner subtype describes exactly the walks of the given length with the specified start and adjacency.",
+      "definitions": "The first and second coordinates of the ordered pair are its tail and head. A function on finite positions records order.",
+      "dependencies": "Condition one of the OEIS Comments supplies adjacency. Consecutive zero-based positions are castSucc and succ.",
+      "hypotheses": "The first edge leaves the selected vertex, and each later tail equals the preceding head.",
+      "nonvacuity": "The original two-vertex row gives explicit positive counts of valid ordered walks for both lengths.",
+      "quantifiers": "The universal bound on the index tests each edge immediately followed by another edge.",
+      "scope_and_credit": "Dutta’s edge lists retain their original positions. The finite function type gives each distinct list its own element.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality case includes the initial vertex directly and the range of edge indices includes the final edge.",
+      "clause": "vertex-coverage",
+      "conclusion": "The universal predicate on Fin n is exactly the all-vertices requirement in the OEIS Name.",
+      "definitions": "Adjacency makes the successive edge heads exactly the vertices reached after the starting vertex.",
+      "dependencies": "Combining the initial vertex and each successive head reconstructs the vertex walk using the adjacency condition.",
+      "hypotheses": "Coverage applies to all labeled vertices of the graph and is imposed on each counted walk.",
+      "nonvacuity": "At two vertices a walk using only the loop at its starting point fails coverage because the second vertex is absent.",
+      "quantifiers": "Every vertex must be the initial vertex or occur as a head at some position in the edge list.",
+      "scope_and_credit": "This coverage requirement belongs to the original count and is also present in Trureturing’s literal carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two vertices the proper prefixes have three and four edges, respectively. The longer one uses all four pairs.",
+      "clause": "distinct-prefix",
+      "conclusion": "The walk has no repeated directed edge at any proper-prefix step, in accordance with OEIS condition two.",
+      "definitions": "The castSucc embedding selects all positions of the proper prefix in the ordered edge sequence.",
+      "dependencies": "The identification of a directed edge with its ordered pair makes pair equality equivalent to equality of edges.",
+      "hypotheses": "The proper-prefix directed pairs must be pairwise distinct, with equality comparing both endpoints.",
+      "nonvacuity": "A full Euler walk supplies a proper prefix at the longer length, as recorded in Blueprint Theorem 1.25.",
+      "quantifiers": "Injectivity compares all pairs of proper-prefix positions and requires equal indices for equal edges.",
+      "scope_and_credit": "Pairwise distinctness of the proper prefix is part of Arkadeep Dutta’s original collision definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two vertices the witness ranges over three earlier steps at length four and four steps at length five.",
+      "clause": "repeated-final-edge",
+      "conclusion": "Together with prefix injectivity this makes the final step the first repeated directed edge.",
+      "definitions": "The final index selects the last ordered pair, and castSucc embeds the earlier positions.",
+      "dependencies": "The range condition implements condition three in the OEIS Comments using zero-based finite indices.",
+      "hypotheses": "The last edge must occur in the proper prefix and still obey adjacency with the previous edge.",
+      "nonvacuity": "The source gives nonzero counts at both lengths for two vertices, so each admits a repeated last edge.",
+      "quantifiers": "Membership in the prefix image asserts existence of an earlier position with the same directed edge.",
+      "scope_and_credit": "Equality of ordered pairs covers repeats of both loops and non-loop directed edges allowed by the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the row covers lengths three through five and the conjecture uses lengths four and five.",
+      "clause": "length-and-cardinality",
+      "conclusion": "The prefix of one less than the square counts the penultimate entry and the square prefix counts the last entry.",
+      "definitions": "Natural cardinality counts the finite subtype whose domain has one more edge position than the proper prefix.",
+      "dependencies": "The Name specifies the row lengths. Mathlib natural cardinality computes the size of each constrained type.",
+      "hypotheses": "For sizes at least two both total lengths lie in the stated interval, and subtracting one from the square is exact.",
+      "nonvacuity": "Finiteness comes from the finite types of edge positions and ordered pairs, and is inherited by the subtypes.",
+      "quantifiers": "The entry defines a range of row indices. The target evaluates both indices specified by the universal ratio.",
+      "scope_and_credit": "The penultimate-to-last ratio is Dutta’s conjecture. The first-entry count has its own evaluation in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the denominator uses five-edge walks and the source records count four.",
+      "clause": "positive-denominator",
+      "conclusion": "The positive count makes the conjectured quotient defined, and Lean includes this condition as its first conjunct.",
+      "definitions": "This count uses a square-length proper prefix and one final directed edge repeating an earlier edge.",
+      "dependencies": "The second OEIS formula yields positivity from the factorial count, and Blueprint Theorem 1.26 proves it on the literal carrier.",
+      "hypotheses": "The lower bound on the size remains the only numerical premise. Positivity is a separate conclusion.",
+      "nonvacuity": "The fixed Blueprint records an Euler walk for each start and a positive count at the longer length.",
+      "quantifiers": "The last count is positive for every size of at least two and for every fixed start.",
+      "scope_and_credit": "This obligation makes explicit the definedness of Dutta’s quotient and has a later formal proof by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source row at size two gives six divided by four. At size three its last two counts are three hundred sixty and two hundred sixteen.",
+      "clause": "rational-ratio",
+      "conclusion": "The penultimate count divided by the last count equals twice the number of vertices minus one divided by that number.",
+      "definitions": "The finite natural counts are cast to the rationals. Subtraction and both divisions occur in the rational field.",
+      "dependencies": "Blueprint Theorems 1.26 and 1.27 establish the two conjuncts for this same ordered-edge carrier and scope.",
+      "hypotheses": "The vertex bound ensures the right denominator is positive, and the first conjunct proves positivity of the longer count.",
+      "nonvacuity": "The source values give nonzero denominators at these two sizes, and the fixed positivity theorem covers every allowed size.",
+      "quantifiers": "The equality is universal in the number of vertices at least two and uses the same arbitrary fixed start on both sides of the quotient.",
+      "scope_and_credit": "The third OEIS Formula item is the all-sizes conjecture credited to Arkadeep Dutta. Trureturing proves the equality in the stated direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97d6fe58a7e7227eb7fd6f2823988022b113bfd3d5b3b6cf51f027c4d227dce4",
+  "repository": "lean4human/L4H-20261210-231538-8FBC-RatioOfLongestEdgeCollisionWalkCounts",
+  "reviewer_operation": "site-review-e6erHwK1h5nPhe5t7yZ69CbYQk1E8hJ6C5hmp_9JgsE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS Name and Comments determine the complete ordered-edge carrier by fixing the starting vertex, loops, adjacency, full vertex coverage, a distinct proper prefix and a repeated final edge. The third Formula item asks for the universal ratio at the two largest lengths. The frozen manuscript and Lean target preserve these conditions, the length shift, and both sides of the rational equality. The second Formula item implies the explicit positivity obligation securing definedness. The two other count formulas are stated results, and the entry contains no further independent open subquestion for this ratio.",
+  "source_digest": "692fdce2edc7a48ff306c830ca14166300bcd68c5354ae909118ef2622e73522",
+  "target_id": "proposition"
+}
